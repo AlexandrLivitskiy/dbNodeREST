@@ -3,6 +3,9 @@ let querystring = require('querystring');
 let request = require('request');
 let products = require("./actions/products");
 let insta = require("./actions/insta");
+let l4b = require("./actions/l4b");
+let bkHelper = require("./actions/bk_helper");
+let chromeHelper = require("./actions/chromeHelper");
 let pcFS = require("./actions/pc_fs");
 let jira = require("./actions/jira");
 let taskman = require("./actions/taskman");
@@ -119,8 +122,62 @@ module.exports = function (app, db) {
         insta.getAllNotSuberSube(res);
     });
 
+    app.post('/getFollowers', (req, res) => {
+        insta.getFollowers(req, res);
+    });
+
+    app.post('/getFollowing', (req, res) => {
+        insta.getFollowing(req, res);
+    });
+
+    app.post('/getUserInfo', (req, res) => {
+        insta.getUserInfo(req, res);
+    });
+
+    app.post('/getInstaPage', (req, res) => {
+        insta.getInstaPage(req, res);
+    });
+
+    app.post('/getIMG', (req, res) => {
+        insta.getIMG(req, res);
+    });
+
     app.get('/jiraTest', (req, res) => {
         jira.jiraTest(req, res);
+    });
+
+    /* ---------------------- L4B ---------------------- */
+
+    app.post('/l4b/addRiddle', (req, res) => {
+        l4b.addRiddle(req, res);
+    });
+
+    app.put('/l4b/editRiddle', (req, res) => {
+        l4b.editRiddle(req, res);
+    });
+
+    app.get('/l4b/getRiddle', (req, res) => {
+        l4b.getRiddle(req, res);
+    });
+
+    app.get('/l4b/get/:id', (req, res) => {
+        l4b.getRiddleById(req, res);
+    });
+
+    app.post('/l4b/sql', (req, res) => {
+        l4b.sql(req, res);
+    });
+
+    /* ---------------------- BK Helper ---------------------- */
+
+    app.post('/bkh/send', (req, res) => {
+        bkHelper.send(req, res);
+    });
+
+    /* ---------------------- Chrome Helper ---------------------- */
+
+    app.post('/chrome/open', (req, res) => {
+        chromeHelper.open(req, res);
     });
 
     /* ---------------------- Task Man ---------------------- */

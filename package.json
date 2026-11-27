@@ -19,10 +19,17 @@
   "dependencies": {
     "bcrypt": "^5.0.0",
     "body-parser": "^1.18.3",
+    "cors": "^2.8.5",
     "express": "^4.16.4",
+    "imap": "^0.8.19",
     "jira": "^0.9.2",
+    "json2csv": "^5.0.6",
+    "mailparser": "^3.2.0",
     "mongodb": "^2.2.33",
-    "request": "*"
+    "node-fetch": "^3.0.0",
+    "request": "*",
+    "sqlite3": "^5.1.7",
+    "xmldom": "^0.6.0"
   },
   "devDependencies": {
     "nodemon": "^1.18.9"
