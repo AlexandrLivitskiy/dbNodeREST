@@ -1,5 +1,13 @@
 module.exports = {
-    getDirsInDir, validateKey, getDiskList, updateFile, createFile, addToFile, updateTestDataJSON, formatTestDataJSON
+    getDirsInDir,
+    validateKey,
+    getDiskList,
+    updateFile,
+    createFile,
+    addToFile,
+    updateTestDataJSON,
+    formatTestDataJSON,
+    getTestsList
 };
 const config = require('../../../config/main_config');
 let fs = require("fs");
@@ -189,6 +197,44 @@ function updateTestData(path, res) {
     fs.writeFileSync(path, contents);
     console.log("File updated: " + path);
     res.send("File updated");
+}
+
+function getTestsList(req, res) {
+    if (config.pcFsKey === req.params.pcFsKey) {
+        let tests = searchAllTests("H:\\Workspace\\web-tests\\tests-src", req);
+        res.send(tests);
+    } else {
+        res.send("ERROR: WRONG KEY: " + req.params.pcFsKey);
+    }
+}
+
+function searchAllTests(dir, req) {
+    let allTests = [];
+    const files = fs.readdirSync(dir, {withFileTypes: true});
+    for (let file of files) {
+        if (file.isDirectory()) {
+            let tests = searchAllTests(dir + "\\" + file.name, req);
+            allTests = [...allTests, ...tests];
+        } else {
+            if (isIncludeSearch(dir + "\\" + file.name, req)) {
+                let test = file.name.split(".")[0].replace("web", "WEB-");
+                if (!allTests.includes(test)) allTests.push(test);
+            }
+        }
+    }
+    return allTests;
+}
+
+function isIncludeSearch(path, req) {
+    let contents = fs.readFileSync(path, 'utf8');
+    let search = req.params.search;
+    let orSearch = req.body.orSearch || [];
+    let include = req.body.include || [];
+    let excude = req.body.excude || [];
+
+    return (contents.includes(search) || orSearch.some(x => contents.includes(x))) &&
+        include.every(x => contents.includes(x)) &&
+        excude.every(x => !contents.includes(x));
 }
 
 packageIds = {
